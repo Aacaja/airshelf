@@ -589,7 +589,7 @@ function renderBreadcrumbs() {
     actions.style.display = 'none';
     return;
   }
-  actions.style.display = 'flex';
+  actions.style.display = '';
   if (!state.dir) {
     bar.style.display = 'none';
     return;
