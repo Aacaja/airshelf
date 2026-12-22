@@ -18,13 +18,18 @@ jobs:
           - os: windows-latest
             target: Windows-x64
             ext: .exe
-          - os: macos-latest
-            target: macOS-arm64
-            ext: ''
+            optional: false
           - os: ubuntu-latest
             target: Linux-x64
             ext: ''
+            optional: false
+          - os: macos-latest
+            target: macOS-arm64
+            ext: ''
+            optional: true
 
+    continue-on-error: ${{ matrix.optional }}
+    timeout-minutes: 10
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -95,7 +100,7 @@ jobs:
 
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.build.result != 'cancelled'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -108,6 +113,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${GITHUB_REF#refs/tags/}"
+          ls -lh artifacts/
           gh release create "$TAG" artifacts/* \
-            --title "AirShelf $TAG — Apple 质感跨平台局域网文件窗" \
-            --notes "### 亮点更新\n- 全新 Apple Spatial Porcelain（瓷白）& Titanium Obsidian（钛黑）视觉系统\n- 顶部物理弹簧动效「灵动效率岛」实时显示局域网状态、在线设备与传输进度环\n- Windows 原生套件：提供免安装独立 \`AirShelf-Windows-x64.exe\`、系统托盘 App、防火墙一键放行与资源管理器右键「发送到 AirShelf」\n- 完整 PWA 本地应用支持：Windows Edge/Chrome 一键安装到本地桌面 App，iPhone/iPad Safari 添加到主屏幕全屏使用"
+            --title "AirShelf $TAG — Atelier Liquid Glass 跨平台局域网文件窗" \
+            --notes "### 亮点特性
+          - **Atelier Liquid Glass 通透液态玻璃 UI**：晨雾浅色 / 曜黑双主题，顶部物理弹簧「灵动效率岛」
+          - **动效微组件**：3D 悬停扇形展开文件夹、黑胶声波音频卡、滑动拉链压缩包、代码卡与折角宣纸文档
+          - **Windows 免安装原生套件**：下载 \`AirShelf-Windows-x64-Suite.zip\` 解压双击即可运行（含免 Node 独立 \`AirShelf-Windows-x64.exe\`、系统托盘 App、防火墙一键放行与右键「发送到 AirShelf」）
+          - **本地 App (PWA)**：支持 Windows Edge/Chrome 保存为桌面 App，iPhone/iPad Safari 添加到主屏幕全屏使用"
