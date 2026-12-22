@@ -6,92 +6,88 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="AirShelf">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#e7ebf2">
   <title>AirShelf — 局域网文件窗</title>
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" type="image/svg+xml" href="/icon.svg">
   <link rel="apple-touch-icon" href="/icon.svg">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=3.0.0">
 </head>
 <body>
-  <!-- Slow-Breathing Apple Aurora Diffusion Background -->
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb o1"></div>
-    <div class="aurora-orb o2"></div>
-    <div class="aurora-orb o3"></div>
+  <!-- Luminous Atmospheric Refraction Canvas -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmo-ribbon r1"></div>
+    <div class="atmo-ribbon r2"></div>
   </div>
+  <div class="atmo-grain" aria-hidden="true"></div>
 
-  <div class="spatial-shell">
-    <!-- Top Floating Deck + Signature Dynamic Island -->
-    <header class="top-deck">
-      <div class="deck-left">
-        <div class="brand-mark">
+  <div class="shell">
+    <!-- Top Floating Bar + Morphing Dynamic Island -->
+    <header class="top-bar">
+      <div class="bar-left">
+        <div class="brand">
           <img src="/icon.svg" alt="AirShelf">
           <span>AirShelf</span>
         </div>
 
-        <nav class="space-switcher" id="spaceSwitcher" role="tablist">
-          <div class="space-thumb" id="spaceThumb"></div>
-          <button class="space-btn active" data-tab="all" role="tab">
+        <nav class="seg-pill liquid-glass" id="spaceSwitcher" role="tablist">
+          <div class="seg-thumb" id="spaceThumb"></div>
+          <button class="seg-btn active" data-tab="all" role="tab">
             <span>文件窗</span>
-            <span class="space-count" id="countAll">0</span>
+            <span class="seg-num" id="countAll">0</span>
           </button>
-          <button class="space-btn" data-tab="media" role="tab">
+          <button class="seg-btn" data-tab="media" role="tab">
             <span>相册</span>
-            <span class="space-count" id="countMedia">0</span>
+            <span class="seg-num" id="countMedia">0</span>
           </button>
-          <button class="space-btn" data-tab="snippets" role="tab">
+          <button class="seg-btn" data-tab="snippets" role="tab">
             <span>剪贴板</span>
-            <span class="space-count" id="countSnippets">0</span>
+            <span class="seg-num" id="countSnippets">0</span>
           </button>
         </nav>
       </div>
 
-      <!-- Center: Physical Morphing Dynamic Island -->
-      <div class="island-anchor">
-        <div class="dynamic-island" id="dynamicIsland" role="button" tabindex="0" aria-expanded="false">
-          <div class="island-bar" id="islandBar">
-            <div class="island-left">
-              <span class="island-pulse" id="islandPulse"></span>
+      <!-- Center: Smoked Liquid Glass Dynamic Island -->
+      <div class="island-wrap">
+        <div class="island" id="dynamicIsland" role="button" tabindex="0" aria-expanded="false">
+          <div class="island-top" id="islandBar">
+            <div class="island-l">
+              <span class="live-orb" id="islandPulse"></span>
               <svg class="island-ring" id="islandRing" viewBox="0 0 24 24" style="display:none;">
-                <circle class="track" cx="12" cy="12" r="9.5"/>
-                <circle class="fill" id="islandRingFill" cx="12" cy="12" r="9.5" stroke-dasharray="59.7" stroke-dashoffset="59.7"/>
+                <circle class="t" cx="12" cy="12" r="9.5"/>
+                <circle class="f" id="islandRingFill" cx="12" cy="12" r="9.5" stroke-dasharray="59.7" stroke-dashoffset="59.7"/>
               </svg>
-              <span class="island-status-text" id="islandStatus">AirShelf 已就绪</span>
+              <span class="island-msg" id="islandStatus">AirShelf 已就绪</span>
             </div>
-            <div class="island-right">
-              <span class="island-chip num" id="islandRightChip">1 台在线</span>
-            </div>
+            <span class="island-pill num" id="islandRightChip">1 台在线</span>
           </div>
 
-          <div class="island-drawer">
-            <div class="island-drawer-inner">
-              <div class="island-drawer-body">
-                <div class="island-url-card">
-                  <div class="island-url-meta">
-                    <small>家庭局域网直连地址</small>
+          <div class="island-body-wrap">
+            <div class="island-body-clip">
+              <div class="island-body">
+                <div class="island-addr">
+                  <div style="min-width:0;">
+                    <small>局域网直连地址</small>
                     <strong class="mono" id="islandUrlText">连接中...</strong>
                   </div>
-                  <button class="island-btn" id="islandCopyBtn" style="height:32px;padding:0 12px;">复制</button>
+                  <button class="i-btn" id="islandCopyBtn" style="height:30px;padding:0 12px;">复制</button>
                 </div>
-
-                <div class="island-actions">
-                  <button class="island-btn primary" id="islandQrBtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+                <div class="island-grid-btns">
+                  <button class="i-btn light" id="islandQrBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
                     <span>扫码互联</span>
                   </button>
-                  <button class="island-btn" id="islandInstallBtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>存为本地 App</span>
+                  <button class="i-btn" id="islandInstallBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>存为 App</span>
                   </button>
-                  <button class="island-btn" id="islandUploadBtn">
+                  <button class="i-btn" id="islandUploadBtn">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                     <span>传文件</span>
                   </button>
                 </div>
-
-                <div class="island-foot num">
-                  <span id="islandStorageText">共享空间 0 B</span>
+                <div class="island-meta num">
+                  <span id="islandStorageText">空间 0 B</span>
                   <span class="mono" id="islandRamText">内存 -- MB</span>
                 </div>
               </div>
@@ -100,220 +96,226 @@
         </div>
       </div>
 
-      <!-- Right: Tactile Glass Circular Controls -->
-      <div class="deck-right">
-        <button class="circle-btn" id="btnSpotlight" title="快捷搜索与命令 (⌘K)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <!-- Right Controls -->
+      <div class="bar-right">
+        <button class="glass-icon-btn liquid-glass" id="btnSpotlight" title="快捷搜索 (⌘K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
-        <button class="circle-btn" id="btnViewToggle" title="切换网格 / 列表视图">
-          <svg id="viewToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <button class="glass-icon-btn liquid-glass" id="btnViewToggle" title="切换网格 / 列表">
+          <svg id="viewToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
         </button>
-        <button class="circle-btn" id="btnTheme" title="切换瓷白 / 钛黑主题">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button class="glass-icon-btn liquid-glass" id="btnTheme" title="切换晨雾 / 曜黑外观">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button class="circle-btn" id="btnSettings" title="设备名称与安全 PIN">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <button class="glass-icon-btn liquid-glass" id="btnSettings" title="设备与隐私设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
         </button>
-        <button class="pill-primary" id="btnConnect">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
-          <span>互联</span>
+        <button class="cta-pill" id="btnConnect">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+          <span>设备互联</span>
         </button>
       </div>
     </header>
 
-    <!-- Scrollable Spatial Stage -->
-    <main class="stage-scroll">
-      <div class="stage-container">
-        <!-- Connected LAN Devices Orbit -->
-        <section class="device-orbit" aria-label="局域网在线设备">
-          <div class="orbit-pills" id="peersOrbit"></div>
-        </section>
+    <!-- Main Scrollable Spatial Stage -->
+    <main class="stage">
+      <div class="stage-inner">
+        <!-- Unified Liquid Glass Control Deck (Devices + Upload + Search in ONE sleek floating glass strip!) -->
+        <section class="command-deck liquid-glass">
+          <div class="orbit-group" id="peersOrbit"></div>
 
-        <!-- Sub-Header: Breadcrumbs + Search & Upload -->
-        <section class="shelf-header">
-          <nav class="crumbs" id="breadcrumbs"></nav>
-          <div class="shelf-actions" id="shelfActions">
-            <div class="inline-search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-              <input id="searchInput" type="text" placeholder="筛选文件..." autocomplete="off">
-              <span class="kbd-hint">⌘K</span>
+          <div class="deck-actions" id="shelfActions">
+            <div class="glass-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="searchInput" type="text" placeholder="搜索文件..." autocomplete="off">
+              <span class="search-kbd">⌘K</span>
             </div>
-            <button class="pill-secondary pill-sm" id="btnNewFolder">新建文件夹</button>
-            <button class="pill-secondary pill-sm" id="btnPickFolder">传文件夹</button>
-            <button class="pill-primary pill-sm" id="btnPickFiles">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <button class="glass-pill-btn liquid-glass btn-sm" id="btnNewFolder" title="新建文件夹">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 10v6M9 13h6"/><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <span>新建</span>
+            </button>
+            <button class="glass-pill-btn liquid-glass btn-sm" id="btnPickFolder" title="上传整个文件夹">
+              <span>传文件夹</span>
+            </button>
+            <button class="cta-pill btn-sm" id="btnPickFiles">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
               <span>传文件</span>
             </button>
           </div>
         </section>
 
-        <!-- Live Transfers Strip -->
-        <section class="transfers-strip" id="transfersStrip"></section>
+        <!-- Subfolder Breadcrumbs (Cleanly hidden at root unless navigating) -->
+        <nav class="crumb-bar" id="crumbBar" style="display:none;">
+          <div class="crumbs" id="breadcrumbs"></div>
+        </nav>
 
-        <!-- Main Bento Content Mount -->
+        <!-- Live Transfers -->
+        <section class="transfers-box" id="transfersStrip"></section>
+
+        <!-- File Vitrine / Snippets Mount -->
         <section id="contentMount" style="display:flex;flex-direction:column;gap:18px;"></section>
       </div>
     </main>
 
-    <!-- Floating Bottom Selection Dock -->
-    <div class="selection-dock" id="selectionDock">
-      <span class="dock-count num" id="dockCount">已选 0 项</span>
-      <button class="dock-btn" id="btnSelectAll">全选</button>
-      <button class="dock-btn primary" id="btnBatchZip">打包下载 ZIP</button>
-      <button class="dock-btn danger" id="btnBatchDelete">删除</button>
-      <button class="dock-btn" id="btnClearSel">取消</button>
+    <!-- Floating Selection Dock -->
+    <div class="sel-dock" id="selectionDock">
+      <span class="num" style="font-size:13px;font-weight:600;" id="dockCount">已选 0 项</span>
+      <button class="sel-btn" id="btnSelectAll">全选</button>
+      <button class="sel-btn light" id="btnBatchZip">打包 ZIP</button>
+      <button class="sel-btn del" id="btnBatchDelete">删除</button>
+      <button class="sel-btn" id="btnClearSel">取消</button>
     </div>
 
-    <!-- iOS / Mobile Floating Pill Tab Bar -->
-    <nav class="ios-tabbar">
+    <!-- Mobile / iOS Floating Liquid Glass Dock -->
+    <nav class="mobile-dock liquid-glass">
       <button class="active" data-tab="all">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         <span>文件窗</span>
       </button>
       <button data-tab="media">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
         <span>相册</span>
       </button>
-      <button id="mobileUploadBtn" style="color:var(--blue);">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <button id="mobileUploadBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
         <span>传送</span>
       </button>
       <button data-tab="snippets">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
         <span>剪贴板</span>
       </button>
       <button id="mobileConnectBtn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
         <span>互联</span>
       </button>
     </nav>
   </div>
 
-  <!-- Hidden File Inputs -->
   <input id="fileInput" type="file" multiple hidden>
   <input id="folderInput" type="file" webkitdirectory directory multiple hidden>
 
-  <!-- Full-Window Magnetic Drop Halo -->
-  <div class="drop-veil" id="dropVeil">
-    <div class="drop-card">
-      <div class="drop-card-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+  <!-- Optical Full-Window Drop Halo -->
+  <div class="drop-halo" id="dropVeil">
+    <div class="drop-vessel">
+      <div class="folder-widget" style="margin:0 auto;transform:scale(1.18);">
+        <div class="folder-tab"></div>
+        <div class="folder-back"></div>
+        <div class="folder-sheet p1" style="transform:translate(-12px,-18px) rotate(-12deg);"></div>
+        <div class="folder-sheet p2" style="transform:translate(12px,-16px) rotate(11deg);"></div>
+        <div class="folder-sheet p3" style="transform:translate(0,-24px);"></div>
+        <div class="folder-front" style="transform:rotateX(-28deg);"></div>
       </div>
-      <h3>松手即可秒传至局域网窗口</h3>
-      <p>支持任意大小文件与多层文件夹，原画质无损直传</p>
+      <h3>松手即刻传送到局域网</h3>
+      <p>支持任意大文件与多层文件夹 · 原画质无损直传</p>
     </div>
   </div>
 
-  <!-- Multi-Platform Connect & Local App Install Sheet -->
-  <div class="sheet-backdrop" id="connectSheet">
-    <div class="sheet-panel">
-      <div class="sheet-head">
-        <h3>跨设备互联 · 本地 App 安装</h3>
-        <button class="close-circle" data-close="connectSheet">✕</button>
+  <!-- Connect & Local App Sheet -->
+  <div class="sheet-bg" id="connectSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <h3>跨设备互联 · 本地 App</h3>
+        <button class="x-btn" data-close="connectSheet">✕</button>
       </div>
-
       <div class="sheet-tabs" id="connectTabs">
-        <button class="sheet-tab active" data-ctab="qr">扫码直连</button>
-        <button class="sheet-tab" data-ctab="win">Windows 端</button>
-        <button class="sheet-tab" data-ctab="ios">iPhone / Mac</button>
+        <button class="s-tab active" data-ctab="qr">扫码直连</button>
+        <button class="s-tab" data-ctab="win">Windows 端</button>
+        <button class="s-tab" data-ctab="ios">iPhone / Mac</button>
       </div>
 
       <div id="ctab-qr">
-        <div class="qr-frame" id="qrBox"></div>
-        <div class="addr-stack" id="addrStack"></div>
+        <div class="qr-plate" id="qrBox"></div>
+        <div class="addr-list" id="addrStack"></div>
       </div>
 
       <div id="ctab-win" style="display:none;">
-        <div class="guide-card">
-          <div><strong>方式一：一键保存为 Windows 本地桌面 App（最优雅）</strong></div>
-          <div>在 Windows Edge 或 Chrome 打开本页面后，点击下方按钮（或地址栏右侧「安装应用」图标），即可直接生成带独立图标的 Windows 桌面 App 与开始菜单应用，无地址栏干扰。</div>
+        <div class="guide-box">
+          <div><strong>方案一：保存为 Windows 独立桌面 App（推荐）</strong></div>
+          <div>在 Windows Edge / Chrome 打开本页面后，点击下方按钮即可直接安装到桌面和开始菜单，获得独立无地址栏原生感窗口。</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="pill-primary pill-sm" id="btnPwaInstallWin">安装到本地桌面 App</button>
-            <a class="pill-secondary pill-sm" href="https://github.com/Aacaja/airshelf/releases" target="_blank" rel="noopener" style="text-decoration:none;">下载独立 AirShelf.exe</a>
+            <button class="cta-pill btn-sm" id="btnPwaInstallWin">安装到本地桌面 App</button>
+            <a class="glass-pill-btn liquid-glass btn-sm" href="https://github.com/Aacaja/airshelf/releases" target="_blank" rel="noopener" style="text-decoration:none;">下载独立 AirShelf.exe</a>
           </div>
-          <div style="margin-top:6px;"><strong>方式二：Windows 原生托盘 + 防火墙放行 + 右键菜单</strong></div>
-          <div>项目内置 <span class="mono">windows/Install-AirShelf.ps1</span> 与原生系统托盘程序 <span class="mono">windows/AirShelf-Tray.ps1</span>，自动放行局域网防火墙并支持资源管理器右键「发送到 AirShelf」：</div>
-          <div class="guide-code">powershell -ExecutionPolicy Bypass -File .\windows\Install-AirShelf.ps1</div>
+          <div style="margin-top:4px;"><strong>方案二：Windows 系统托盘 + 防火墙自动放行 + 右键菜单</strong></div>
+          <div>下载或克隆仓库后运行内置脚本，自动放行局域网端口并添加资源管理器右键「发送到 → AirShelf」：</div>
+          <div class="code-pill">powershell -ExecutionPolicy Bypass -File .\windows\Install-AirShelf.ps1</div>
         </div>
       </div>
 
       <div id="ctab-ios" style="display:none;">
-        <div class="guide-card">
-          <div><strong>iPhone / iPad 保存为桌面原生全屏 App</strong></div>
-          <div>1. 用 iPhone 相机扫描「扫码直连」里的二维码，在 Safari 打开。</div>
-          <div>2. 点击底部中间的 <strong>共享图标（方框向上箭头）</strong>。</div>
-          <div>3. 下滑点击 <strong>「添加到主屏幕」</strong>，即可在桌面生成 AirShelf 图标，全屏打开直接调用原图相册与文件 App！</div>
-          <div style="margin-top:6px;"><strong>macOS 独立窗口</strong></div>
-          <div>双击项目中的 <span class="mono">scripts/AirShelf-Mac.command</span>，或用 Safari「文件 → 添加到程序坞」即可像原生 App 一样常驻 Dock。</div>
+        <div class="guide-box">
+          <div><strong>iPhone / iPad 保存为原生全屏 App</strong></div>
+          <div>1. iPhone 相机扫描「扫码直连」二维码并在 Safari 打开。</div>
+          <div>2. 点击底部 <strong>共享图标</strong> → <strong>添加到主屏幕</strong>。</div>
+          <div>3. 桌面生成独立 AirShelf 图标，全屏直连相册原图、4K 视频与文件 App！</div>
+          <div style="margin-top:4px;"><strong>macOS 独立窗口</strong></div>
+          <div>双击 <span class="mono">scripts/AirShelf-Mac.command</span> 或使用 Safari「文件 → 添加到程序坞」。</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Quick Look Preview Sheet -->
-  <div class="sheet-backdrop" id="previewSheet">
-    <div class="sheet-panel preview-sheet">
-      <div class="preview-head">
-        <strong id="previewTitle" style="font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">预览</strong>
+  <!-- Quick Look Preview -->
+  <div class="sheet-bg" id="previewSheet">
+    <div class="sheet-card preview-card">
+      <div class="preview-top">
+        <strong id="previewTitle" style="font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">预览</strong>
         <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-          <a class="pill-primary pill-sm" id="previewDownloadBtn" href="#" download style="text-decoration:none;">下载原文件</a>
-          <button class="close-circle" data-close="previewSheet">✕</button>
+          <a class="cta-pill btn-sm" id="previewDownloadBtn" href="#" download style="text-decoration:none;">下载原文件</a>
+          <button class="x-btn" data-close="previewSheet">✕</button>
         </div>
       </div>
-      <div class="preview-body" id="previewBody"></div>
+      <div class="preview-stage" id="previewBody"></div>
     </div>
   </div>
 
-  <!-- Spotlight Command Palette (⌘K) -->
-  <div class="sheet-backdrop spotlight-backdrop" id="spotlightSheet">
-    <div class="sheet-panel spotlight-panel">
-      <div class="spotlight-input">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <!-- Spotlight (⌘K) -->
+  <div class="sheet-bg spot-bg" id="spotlightSheet">
+    <div class="sheet-card spot-card">
+      <div class="spot-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="spotlightInput" type="text" placeholder="搜索文件或执行快捷操作..." autocomplete="off">
       </div>
-      <div class="spotlight-list" id="spotlightList"></div>
+      <div class="spot-list" id="spotlightList"></div>
     </div>
   </div>
 
-  <!-- Settings Sheet -->
-  <div class="sheet-backdrop" id="settingsSheet">
-    <div class="sheet-panel">
-      <div class="sheet-head">
-        <h3>设备与隐私设置</h3>
-        <button class="close-circle" data-close="settingsSheet">✕</button>
+  <!-- Settings -->
+  <div class="sheet-bg" id="settingsSheet">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <h3>设备与隐私</h3>
+        <button class="x-btn" data-close="settingsSheet">✕</button>
       </div>
       <div class="field">
-        <label for="deviceNameInput">本机显示名称（局域网其他设备可见）</label>
-        <input id="deviceNameInput" class="apple-input" type="text" maxlength="32" placeholder="例如：书房 Windows / 客厅 Mac / iPhone">
+        <label for="deviceNameInput">本机显示名称</label>
+        <input id="deviceNameInput" class="field-input" type="text" maxlength="32" placeholder="如：书房 Windows / 客厅 Mac / iPhone">
       </div>
       <div class="field" id="hostPinField" style="display:none;">
-        <label for="hostPinInput">家庭局域网 PIN 保护（留空为免密，仅本机宿主机可设）</label>
-        <input id="hostPinInput" class="apple-input mono" type="text" maxlength="12" placeholder="输入 4~8 位数字开启保护，留空关闭">
+        <label for="hostPinInput">局域网访问 PIN 码（留空免密，仅本机可改）</label>
+        <input id="hostPinInput" class="field-input mono" type="text" maxlength="12" placeholder="输入 4~8 位数字开启保护">
       </div>
       <div class="field" id="hostDirField" style="display:none;">
-        <label>本地共享文件夹路径</label>
-        <div class="apple-input mono" id="hostDirText" style="display:flex;align-items:center;opacity:0.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <label>共享目录路径</label>
+        <div class="field-input mono" id="hostDirText" style="display:flex;align-items:center;opacity:0.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
-        <button class="pill-secondary pill-sm" data-close="settingsSheet">取消</button>
-        <button class="pill-primary pill-sm" id="btnSaveSettings">保存设置</button>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+        <button class="glass-pill-btn liquid-glass btn-sm" data-close="settingsSheet">取消</button>
+        <button class="cta-pill btn-sm" id="btnSaveSettings">保存</button>
       </div>
     </div>
   </div>
 
-  <!-- PIN Lock Sheet -->
-  <div class="sheet-backdrop" id="pinSheet">
-    <div class="sheet-panel" style="max-width:360px;text-align:center;">
-      <div class="drop-card-icon" style="width:54px;height:54px;border-radius:16px;margin-bottom:14px;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      </div>
+  <!-- PIN Lock -->
+  <div class="sheet-bg" id="pinSheet">
+    <div class="sheet-card" style="max-width:350px;text-align:center;">
       <h3 style="margin:0 0 6px;font-size:18px;">AirShelf 已加密</h3>
-      <p style="margin:0 0 18px;font-size:13.5px;color:var(--ink-2);">请输入宿主机设置的 PIN 码进入文件窗</p>
-      <input id="pinUnlockInput" class="apple-input mono" type="password" inputmode="numeric" placeholder="输入 PIN 码" style="width:100%;text-align:center;font-size:18px;letter-spacing:0.22em;margin-bottom:14px;">
-      <button class="pill-primary" id="btnPinUnlock" style="width:100%;">解锁进入</button>
+      <p style="margin:0 0 18px;font-size:13px;color:var(--ink-2);">请输入宿主机设置的局域网 PIN 码</p>
+      <input id="pinUnlockInput" class="field-input mono" type="password" inputmode="numeric" placeholder="输入 PIN" style="width:100%;text-align:center;font-size:18px;letter-spacing:0.22em;margin-bottom:14px;">
+      <button class="cta-pill" id="btnPinUnlock" style="width:100%;">解锁进入</button>
     </div>
   </div>
 
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=3.0.0"></script>
 </body>
 </html>

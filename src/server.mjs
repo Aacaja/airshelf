@@ -326,7 +326,7 @@ export function createAirShelfServer(options = {}) {
         'Content-Type': mime,
         'Content-Length': st.size,
         ETag: etag,
-        'Cache-Control': clean.endsWith('.html') ? 'no-cache' : 'public, max-age=3600',
+        'Cache-Control': 'no-cache',
       });
       fs.createReadStream(filePath).pipe(res);
     } catch {
@@ -609,7 +609,7 @@ export function createAirShelfServer(options = {}) {
         const isHost = isLocalRequest(req);
 
         sendJSON(res, 200, {
-          version: '2.0.0',
+          version: '3.0.0',
           hostname: os.hostname(),
           platform: process.platform,
           port: actualPort,

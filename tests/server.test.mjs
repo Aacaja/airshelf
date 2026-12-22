@@ -25,7 +25,7 @@ test('AirShelf core API: streaming upload, nested folders, Range preview, ZIP, s
 
   // 1. Server info & low memory check + PWA Service Worker
   const infoRes = await fetch(`${base}/api/info`).then((r) => r.json());
-  assert.equal(infoRes.version, '2.0.0');
+  assert.equal(infoRes.version, '3.0.0');
   assert.equal(infoRes.isHost, true);
   assert.ok(infoRes.memoryMB > 0 && infoRes.memoryMB < 200, `Unexpected RSS: ${infoRes.memoryMB}MB`);
   const swRes = await fetch(`${base}/sw.js`);
