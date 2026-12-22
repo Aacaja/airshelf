@@ -75,6 +75,7 @@ jobs:
           TAG="${GITHUB_REF#refs/tags/}"
           ls -lh artifacts/
           gh release create "$TAG" artifacts/* \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "AirShelf $TAG — Atelier Liquid Glass 局域网文件窗" \
             --notes "### 下载与使用
           - **Windows 免安装套件**：下载 \`AirShelf-Windows-x64-Suite.zip\` 解压，双击 \`Start-AirShelf.bat\`（或单独下载 \`AirShelf-Windows-x64.exe\` 双击即用，无需安装 Node.js）
