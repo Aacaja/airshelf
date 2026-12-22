@@ -230,15 +230,15 @@
 
       <div id="ctab-win" style="display:none;">
         <div class="guide-box">
-          <div><strong>方案一：保存为 Windows 独立桌面 App（推荐）</strong></div>
-          <div>在 Windows Edge / Chrome 打开本页面后，点击下方按钮即可直接安装到桌面和开始菜单，获得独立无地址栏原生感窗口。</div>
+          <div><strong>方式一：Edge / Chrome 一键存为桌面 App（直连本服务端，最简单）</strong></div>
+          <div>在 Windows 用 Edge / Chrome 打开当前网址，点击下方按钮（或地址栏右侧「安装应用」），即可生成 Windows 桌面独立图标与无地址栏窗口，永久直连当前 Mac 服务端。</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="cta-pill btn-sm" id="btnPwaInstallWin">安装到本地桌面 App</button>
-            <a class="glass-pill-btn liquid-glass btn-sm" href="https://github.com/Aacaja/airshelf/releases" target="_blank" rel="noopener" style="text-decoration:none;">下载独立 AirShelf.exe</a>
+            <a class="glass-pill-btn liquid-glass btn-sm" href="https://github.com/Aacaja/airshelf/releases" target="_blank" rel="noopener" style="text-decoration:none;">下载 Windows 套件 ZIP</a>
           </div>
-          <div style="margin-top:4px;"><strong>方案二：Windows 系统托盘 + 防火墙自动放行 + 右键菜单</strong></div>
-          <div>下载或克隆仓库后运行内置脚本，自动放行局域网端口并添加资源管理器右键「发送到 → AirShelf」：</div>
-          <div class="code-pill">powershell -ExecutionPolicy Bypass -File .\windows\Install-AirShelf.ps1</div>
+          <div style="margin-top:4px;"><strong>方式二：Windows 客户端托盘 + 右键秒传到 Mac mini</strong></div>
+          <div>下载 Release 里的 <span class="mono">AirShelf-Windows-x64-Suite.zip</span> 解压，双击 <span class="mono">Connect-Mac-Server.bat</span> 输入一次局域网地址，即可常驻系统托盘，并支持资源管理器右键 <strong>「发送到 → AirShelf (秒传到Mac)」</strong>！</div>
+          <div class="code-pill">AirShelf-Windows-x64.exe --connect http://192.168.31.243:3721</div>
         </div>
       </div>
 

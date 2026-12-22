@@ -1,4 +1,4 @@
-const CACHE_NAME = 'airshelf-shell-v5';
+const CACHE_NAME = 'airshelf-shell-v6';
 const SHELL_ASSETS = ['/', '/styles.css', '/app.js', '/qr.js', '/icon.svg', '/manifest.json'];
 
 self.addEventListener('install', (event) => {

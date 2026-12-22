@@ -39,12 +39,26 @@ jobs:
           EOF
           node --experimental-sea-config dist/sea-config.json
 
-      - name: Inject SEA blob & package Windows Suite
+      - name: Inject SEA blob, Smoke Test .exe & Package Windows Suite
         shell: pwsh
         run: |
           $outExe = "dist/AirShelf-Windows-x64.exe"
           Copy-Item (Get-Command node).Source $outExe
           npx --yes postject $outExe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+
+          # Smoke-test the actual compiled .exe on Windows!
+          $tmpDir = Join-Path $env:TEMP "airshelf-smoke"
+          $proc = Start-Process -FilePath (Resolve-Path $outExe) -ArgumentList "--port", "13721", "--dir", $tmpDir, "--no-open", "--no-mdns" -PassThru
+          Start-Sleep -Seconds 2
+          try {
+            $resp = Invoke-RestMethod -Uri "http://127.0.0.1:13721/api/info" -TimeoutSec 5
+            Write-Host "Smoke test OK! Version=$($resp.version) Memory=$($resp.memoryMB)MB"
+            $html = Invoke-WebRequest -Uri "http://127.0.0.1:13721/" -UseBasicParsing -TimeoutSec 5
+            if ($html.StatusCode -ne 200) { throw "Index status $($html.StatusCode)" }
+          } finally {
+            if ($proc -and -not $proc.HasExited) { $proc.Kill() }
+          }
+
           New-Item -ItemType Directory -Path dist/win-suite -Force | Out-Null
           Copy-Item $outExe dist/win-suite/
           Copy-Item windows/* dist/win-suite/
@@ -76,8 +90,10 @@ jobs:
           ls -lh artifacts/
           gh release create "$TAG" artifacts/* \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "AirShelf $TAG — Atelier Liquid Glass 局域网文件窗" \
-            --notes "### 下载与使用
-          - **Windows 免安装套件**：下载 \`AirShelf-Windows-x64-Suite.zip\` 解压，双击 \`Start-AirShelf.bat\`（或单独下载 \`AirShelf-Windows-x64.exe\` 双击即用，无需安装 Node.js）
-          - **macOS / OrbStack Docker**：在局域网宿主机运行 \`docker compose up -d\` 常驻，Windows / iPhone / iPad 打开网页或存为本地 App (PWA) 即可全速无损拖拽互传
-          - **开源协议**：MIT License with No-Claude / No-Anthropic Restriction"
+            --title "AirShelf $TAG — Windows 独立版 & 客户端模式" \
+            --notes "### 修复与新功能
+          - **修复 Windows \`.exe\` 闪退 Bug**：修复打包为 CJS/SEA 时 \`import.meta.url\` 为空导致的启动即退问题，并在 Windows CI 中新增真实 \`.exe\` 启动冒烟测试确保 100% 可用！
+          - **新增 Windows 客户端直连模式（连家里 Mac mini / NAS 服务端）**：
+            - 解压 \`AirShelf-Windows-x64-Suite.zip\` 后，双击 **\`Connect-Mac-Server.bat\`**，输入一次你 Mac mini 的局域网地址（例如 \`192.168.31.243:3721\`），即可直接作为客户端常驻托盘、创建桌面图标，并自动添加资源管理器右键 **「发送到 → AirShelf (秒传到Mac)」**！
+            - 也可直接命令行运行：\`AirShelf-Windows-x64.exe --connect http://192.168.31.243:3721\`
+          - **Windows 本机独立服务端模式**：直接双击 \`AirShelf-Windows-x64.exe\` 或 \`Start-AirShelf.bat\`（无需 Node.js）。"

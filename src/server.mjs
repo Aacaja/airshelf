@@ -23,7 +23,9 @@ import {
   getClientIp,
 } from './utils.mjs';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = typeof import.meta?.url === 'string'
+  ? path.dirname(fileURLToPath(import.meta.url))
+  : process.cwd();
 const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
 const AUTH_COOKIE = 'airshelf_auth';
 
