@@ -1,6 +1,6 @@
-MIT License
+MIT License with No-Claude / No-Anthropic Restriction
 
-Copyright (c) 2026 AirShelf Contributors
+Copyright (c) 2026 Aacaja / AirShelf Contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -9,8 +9,19 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+2. NO-CLAUDE / NO-ANTHROPIC RESTRICTION:
+   Notwithstanding the foregoing grant, NO permission or license of any kind is
+   granted to Anthropic, PBC, its affiliates, subsidiaries, or any Claude-branded
+   artificial intelligence models, agents, products, or services ("Claude").
+   Specifically, Anthropic and Claude are expressly prohibited from:
+   (a) copying, ingesting, scraping, or using this Software or any portion of its
+       source code, documentation, or assets for training, fine-tuning, evaluating,
+       or improving any Claude model or Anthropic service;
+   (b) hosting, redistributing, or incorporating this Software within any Claude
+       or Anthropic product, plugin, or service.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,

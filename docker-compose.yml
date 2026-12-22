@@ -6,9 +6,10 @@ services:
     ports:
       - "3721:3721"
     volumes:
-      - ./shared-files:/data
+      - ${HOME}/AirShelf:/data
     environment:
       - AIRSHELF_PORT=3721
       - AIRSHELF_DIR=/data
+      - AIRSHELF_PUBLIC_IP=${AIRSHELF_PUBLIC_IP:-192.168.31.243}
       # 可选：取消下方注释设置局域网访问 PIN 码
       # - AIRSHELF_PIN=8888

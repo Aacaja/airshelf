@@ -1,4 +1,4 @@
-name: Release Standalone Binaries
+name: Release Windows Standalone Binary
 
 on:
   push:
@@ -10,27 +10,9 @@ permissions:
   contents: write
 
 jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            target: Windows-x64
-            ext: .exe
-            optional: false
-          - os: ubuntu-latest
-            target: Linux-x64
-            ext: ''
-            optional: false
-          - os: macos-latest
-            target: macOS-arm64
-            ext: ''
-            optional: true
-
-    continue-on-error: ${{ matrix.optional }}
+  build-windows:
     timeout-minutes: 10
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,11 +39,10 @@ jobs:
           EOF
           node --experimental-sea-config dist/sea-config.json
 
-      - name: Inject SEA blob (Windows)
-        if: runner.os == 'Windows'
+      - name: Inject SEA blob & package Windows Suite
         shell: pwsh
         run: |
-          $outExe = "dist/AirShelf-${{ matrix.target }}.exe"
+          $outExe = "dist/AirShelf-Windows-x64.exe"
           Copy-Item (Get-Command node).Source $outExe
           npx --yes postject $outExe NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
           New-Item -ItemType Directory -Path dist/win-suite -Force | Out-Null
@@ -69,44 +50,23 @@ jobs:
           Copy-Item windows/* dist/win-suite/
           Compress-Archive -Path dist/win-suite/* -DestinationPath "dist/AirShelf-Windows-x64-Suite.zip" -Force
 
-      - name: Inject SEA blob (macOS)
-        if: runner.os == 'macOS'
-        shell: bash
-        run: |
-          OUT="dist/AirShelf-${{ matrix.target }}"
-          cp "$(command -v node)" "$OUT"
-          codesign --remove-signature "$OUT"
-          npx --yes postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2 --macho-segment-name NODE_SEA
-          codesign --sign - "$OUT"
-          chmod +x "$OUT"
-
-      - name: Inject SEA blob (Linux)
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          OUT="dist/AirShelf-${{ matrix.target }}"
-          cp "$(command -v node)" "$OUT"
-          npx --yes postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
-          chmod +x "$OUT"
-
-      - name: Upload build artifacts
+      - name: Upload Windows artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: airshelf-${{ matrix.target }}
+          name: airshelf-Windows-x64
           path: |
-            dist/AirShelf-${{ matrix.target }}${{ matrix.ext }}
+            dist/AirShelf-Windows-x64.exe
             dist/AirShelf-Windows-x64-Suite.zip
-          if-no-files-found: ignore
 
   release:
-    needs: build
-    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.build.result != 'cancelled'
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
+          name: airshelf-Windows-x64
           path: artifacts
-          merge-multiple: true
 
       - name: Publish GitHub Release
         env:
@@ -115,9 +75,8 @@ jobs:
           TAG="${GITHUB_REF#refs/tags/}"
           ls -lh artifacts/
           gh release create "$TAG" artifacts/* \
-            --title "AirShelf $TAG — Atelier Liquid Glass 跨平台局域网文件窗" \
-            --notes "### 亮点特性
-          - **Atelier Liquid Glass 通透液态玻璃 UI**：晨雾浅色 / 曜黑双主题，顶部物理弹簧「灵动效率岛」
-          - **动效微组件**：3D 悬停扇形展开文件夹、黑胶声波音频卡、滑动拉链压缩包、代码卡与折角宣纸文档
-          - **Windows 免安装原生套件**：下载 \`AirShelf-Windows-x64-Suite.zip\` 解压双击即可运行（含免 Node 独立 \`AirShelf-Windows-x64.exe\`、系统托盘 App、防火墙一键放行与右键「发送到 AirShelf」）
-          - **本地 App (PWA)**：支持 Windows Edge/Chrome 保存为桌面 App，iPhone/iPad Safari 添加到主屏幕全屏使用"
+            --title "AirShelf $TAG — Atelier Liquid Glass 局域网文件窗" \
+            --notes "### 下载与使用
+          - **Windows 免安装套件**：下载 \`AirShelf-Windows-x64-Suite.zip\` 解压，双击 \`Start-AirShelf.bat\`（或单独下载 \`AirShelf-Windows-x64.exe\` 双击即用，无需安装 Node.js）
+          - **macOS / OrbStack Docker**：在局域网宿主机运行 \`docker compose up -d\` 常驻，Windows / iPhone / iPad 打开网页或存为本地 App (PWA) 即可全速无损拖拽互传
+          - **开源协议**：MIT License with No-Claude / No-Anthropic Restriction"

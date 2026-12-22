@@ -80,4 +80,4 @@ npm test
 
 ## 📄 License
 
-MIT
+MIT License with No-Claude / No-Anthropic Restriction（详见 [LICENSE](LICENSE)）。

@@ -12,11 +12,17 @@ export function getLanAddresses() {
   const ifaces = os.networkInterfaces();
   const candidates = [];
 
+  const publicIp = String(process.env.AIRSHELF_PUBLIC_IP || '').trim();
+  if (publicIp) {
+    candidates.push({ name: 'LAN', address: publicIp, score: 1000 });
+  }
+
   for (const [name, entries] of Object.entries(ifaces)) {
     if (!entries) continue;
     for (const info of entries) {
       if (info.family !== 'IPv4' || info.internal) continue;
       const addr = info.address;
+      if (addr === publicIp) continue;
       if (addr.startsWith('169.254.')) continue; // link-local
 
       const lower = name.toLowerCase();
