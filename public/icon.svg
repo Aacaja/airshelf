@@ -1,19 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="50%" stop-color="#6366F1"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+    <linearGradient id="bg" x1="64" y1="32" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D9BF0"/>
+      <stop offset="52%" stop-color="#0071E3"/>
+      <stop offset="100%" stop-color="#0052B4"/>
     </linearGradient>
-    <linearGradient id="glass" x1="28" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#E0E7FF" stop-opacity="0.72"/>
+    <linearGradient id="shine" x1="256" y1="0" x2="256" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card" x1="120" y1="120" x2="392" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#E8F2FF" stop-opacity="0.88"/>
     </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
-  <rect x="6" y="6" width="116" height="116" rx="25" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
-  <path d="M64 28L92 56H74V78H54V56H36L64 28Z" fill="url(#glass)"/>
-  <rect x="28" y="84" width="72" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.92"/>
-  <circle cx="40" cy="92" r="3" fill="#6366F1"/>
-  <circle cx="51" cy="92" r="3" fill="#06B6D4"/>
+  <rect width="512" height="512" rx="118" fill="url(#bg)"/>
+  <rect width="512" height="260" rx="118" fill="url(#shine)"/>
+  <rect x="10" y="10" width="492" height="492" rx="110" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="4"/>
+  <!-- Soft floating shelf tray -->
+  <rect x="106" y="314" width="300" height="82" rx="32" fill="#FFFFFF" fill-opacity="0.94"/>
+  <rect x="148" y="348" width="92" height="14" rx="7" fill="#0071E3" fill-opacity="0.22"/>
+  <circle cx="348" cy="355" r="11" fill="#30D158"/>
+  <!-- Sculpted upward transfer chevron -->
+  <path d="M256 108L348 202C354 208 350 218 341 218H292V284C292 293 285 300 276 300H236C227 300 220 293 220 284V218H171C162 218 158 208 164 202L256 108Z" fill="url(#card)"/>
 </svg>

@@ -1,11 +1,13 @@
 {
   "name": "AirShelf 局域网文件窗",
   "short_name": "AirShelf",
-  "description": "跨平台局域网文件拖拽传输窗口，支持 Windows、macOS、iOS、iPadOS 与 Android 极速无损互传。",
+  "description": "Apple 质感跨平台局域网文件拖拽传输 App，支持 Windows、macOS、iPhone 与 iPad 原速无损互传。",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#090b10",
-  "theme_color": "#090b10",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "orientation": "any",
   "icons": [
     {
       "src": "/icon.svg",

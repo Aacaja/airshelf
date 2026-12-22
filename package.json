@@ -1,7 +1,7 @@
 {
   "name": "airshelf",
-  "version": "1.0.0",
-  "description": "Ultra-lightweight, zero-dependency cross-platform LAN file window for Windows, macOS, iOS, Android & Linux.",
+  "version": "2.0.0",
+  "description": "Apple-grade, ultra-lightweight, zero-dependency cross-platform LAN file window & PWA for Windows, macOS, iOS, iPadOS & Android.",
   "type": "module",
   "main": "src/server.mjs",
   "bin": {

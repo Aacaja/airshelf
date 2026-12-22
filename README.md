@@ -1,93 +1,78 @@
-# ✦ AirShelf — 轻量跨平台局域网文件窗
+# ✦ AirShelf 2.0 — 优雅的跨平台局域网文件窗
 
-> **像拖拽进桌面文件夹一样，在 Windows、macOS、iPhone、iPad、Android 之间全速无损互传。**  
-> **零依赖 (`0` `node_modules`) · ~30MB 极低内存 · Liquid Glass × Linear 现代毛玻璃界面 · 手机/平板免安装扫码即用**
-
----
-
-## ✨ 为什么做 AirShelf？
-
-家里同时用 **Windows 电脑 + Mac / iPhone / iPad** 时，跨系统传文件一直很折磨：
-- 微信/QQ 传输要压缩画质、限大小、还要先走云端再绕回来；
-- 传统 AirDrop 只能在苹果生态内部用；
-- 不少桌面工具基于 Electron，动辄 300MB–500MB 内存占用，且另一台设备还要安装对应客户端。
-
-**AirShelf** 吸收了 LocalSend、PairDrop、AirDrop 与 Linear / macOS Liquid Glass 的设计精华，只做一件事并做到极致：
-**在局域网里打开一个极其美观的“共享文件窗口”，任何设备把文件/文件夹直接拖进去，其他设备立刻看到、直接预览或原速下载。**
+> **Apple 质感 × 物理弹簧灵动岛 × 零依赖极低占用（~20MB 内存）**  
+> **让 Windows、macOS、iPhone、iPad 在家庭 Wi-Fi 下像原生 App 一样优雅互传。**
 
 ---
 
-## 🚀 核心特性
+## ✨ 2.0 全面美学与跨端重构
 
-- **🧲 全窗口磁吸拖拽**：支持从 Windows 资源管理器 / macOS 访达直接拖入任意大文件或**多层嵌套文件夹**。
-- **⚡️ 零缓冲流式传输**：采用原始二进制流直写磁盘，传 10GB 视频也仅占 **~30MB 内存**，跑满千兆内网 / Wi-Fi 6 带宽，**原图原视频零压缩**。
-- **📱 iOS / iPadOS 免安装 PWA**：手机/平板相机扫右上角二维码即可打开，支持“添加到主屏幕”获得类原生 App 体验，直接调用相册、文件与原画质保存。
-- **👀 Quick Look 极速预览 (`Space`)**：图片高清缩放、视频/音频 HTTP `206 Range` 流畅拖动进度条在线播、PDF 与代码/文本直接查看。
-- **📦 多选 / 整文件夹流式打包 ZIP**：自研零依赖流式 ZIP 引擎（原生支持中文 UTF-8 文件名），不写临时文件、不吃内存。
-- **📋 跨设备实时剪贴板 (`⌘V` / `Ctrl+V`)**：在窗口任意处粘贴截图自动变文件上传，粘贴文字/链接实时同步到所有设备的「共享剪贴板」。
-- **🎯 在线设备雷达 & 定向拖拽提醒**：实时显示局域网在线设备（自动识别 Windows / Mac / iPhone / iPad / Android），支持把文件直接拖到某台设备上发送定向提醒。
-- **🎨 双主题 Liquid Glass UI + `⌘K` 命令面板**：内置 **深邃黑曜 (Obsidian Glass)** 与 **通透瓷白 (Porcelain Frost)** 两套高质感主题，支持 Raycast 风格 `⌘K` 全局搜索与快捷命令。
-- **🔒 可选局域网 PIN 保护 + mDNS**：支持 `http://airshelf.local:3721` 快捷域名，宿主机可随时一键开启/关闭 PIN 码访问保护。
-- **🪶 真正轻量低占用**：**0 个第三方依赖**，原生 Node.js 标准库驱动；通过系统浏览器 `--app` 模式启动为独立干净的桌面文件窗口，告别 Electron 臃肿。
+- **🍎 Apple Spatial Porcelain & Titanium Obsidian 双主题**
+  - 默认采用高级通透的**苹果瓷白（`#F5F5F7`）**搭配缓慢呼吸的弥散极光背景、同心圆角（Concentric Squircle）毛玻璃卡片、多层次柔和环境阴影与光标跟随微高光；同时提供纯正中性**钛黑（`#0C0C0E`）**深色模式。
+- **🏝️ 顶部物理弹簧「灵动效率岛 (Dynamic Island)」**
+  - 灵感源自 iOS 灵动岛与 macOS Droppy：日常收起为精致黑色状态胶囊，点击丝滑弹性展开局域网地址、扫码互联、存为本地 App 与内存占用监控；拖拽文件时磁吸膨胀接住文件；传输大文件时实时变身**环形进度条 + 速率实时活动**。
+- **🪟 完整 Windows 原生端套件（免 Node 独立 `.exe` + 系统托盘 + 防火墙放行）**
+  - **GitHub Releases 直接下载** `AirShelf-Windows-x64.exe` 或 `AirShelf-Windows-x64-Suite.zip`，双击即用，无需安装 Node.js！
+  - 内置 **Windows 原生系统托盘程序**（[AirShelf-Tray.ps1](windows/AirShelf-Tray.ps1)）：常驻任务栏右下角，右键一键打开文件窗、复制局域网地址或打开本地共享目录。
+  - 内置 **Windows 一键配置脚本**（[Install-AirShelf.ps1](windows/Install-AirShelf.ps1)）：自动放行 Windows 局域网防火墙（解决 iPhone/Mac 连不上 Windows 的头号痛点）、创建桌面快捷方式，并添加资源管理器右键**「发送到 → AirShelf」**！
+- **📱 网页版可直接保存到本地成为独立 App (PWA)**
+  - 内置 Service Worker 与完整 PWA Manifest：
+    - **Windows Edge / Chrome**：点右上角「互联 → Windows 端 → 安装到本地桌面 App」，直接生成独立桌面图标与无地址栏窗口。
+    - **iPhone / iPad Safari**：扫码打开 → 共享 →「添加到主屏幕」，秒变全屏原生感 App，原图原视频无压缩直传。
+- **⚡️ 极致工程：0 依赖、~20MB 内存、全速无损**
+  - 0 `node_modules`、零缓冲二进制流直写磁盘、HTTP `206 Range` 视频拖拽播、自研流式中文 ZIP 打包、`⌘K` Spotlight 命令面板、`⌘V` 粘贴截图/共享剪贴板、在线设备轨道拖拽定向提醒。
 
 ---
 
-## ⚡️ 快速开始
+## ⚡️ 上手方式
 
-> 仅需 **Node.js 18+**（无需 `npm install`！）
+### 🪟 Windows 用户（推荐两种方式）
 
-### 方式一：终端一键启动（推荐）
+1. **零环境免安装版（推荐）**：前往 [GitHub Releases](https://github.com/Aacaja/airshelf/releases) 下载 `AirShelf-Windows-x64-Suite.zip` 解压：
+   - 直接双击 `Start-AirShelf.bat` 启动托盘版文件窗；
+   - 或右键以管理员身份运行 `Install-AirShelf.ps1`，自动放行防火墙 + 生成桌面图标 + 添加资源管理器右键「发送到 AirShelf」。
+2. **已装 Node.js 源码运行**：
+   ```powershell
+   git clone https://github.com/Aacaja/airshelf.git
+   cd airshelf
+   .\windows\Start-AirShelf.bat
+   ```
+
+### 🍎 macOS 用户
 
 ```bash
 git clone https://github.com/Aacaja/airshelf.git
 cd airshelf
 npm run start:open
 ```
+或直接双击 `scripts/AirShelf-Mac.command` 以独立窗口启动（也可用 Safari「文件 → 添加到程序坞」常驻 Dock）。
 
-### 方式二：双击桌面脚本启动（以独立文件窗口打开）
+### 📱 iPhone / iPad 用户（免安装）
 
-- **macOS**：双击 `scripts/AirShelf-Mac.command`
-- **Windows**：双击 `scripts/AirShelf-Windows.bat`（或双击 `scripts/AirShelf-Windows-Silent.vbs` 无黑框静默启动）
+1. 确保手机和电脑连接同一家庭 Wi-Fi；
+2. 用 iPhone 相机扫描电脑端右上角 **「互联」** 中的二维码；
+3. 在 Safari 点击底部「共享 → 添加到主屏幕」，即可像原生 App 一样随时随地互传原图、4K 视频、文档与剪贴板！
 
-### 方式三：Docker / 家庭 NAS 常驻部署
+### 🐳 Docker / 家庭 NAS 常驻
 
 ```bash
 docker compose up -d
 ```
 
-启动后，在 **iPhone / iPad / 另一台 Windows 或 Mac** 上扫描右上角二维码，或浏览器访问终端显示的 `http://192.168.x.x:3721`（或 `http://airshelf.local:3721`）即可无缝互传！
-
 ---
 
-## 🛠️ 命令行参数
+## ⌨️ 优雅快捷键
 
-```bash
-node bin/airshelf.mjs [options]
-
-Options:
-  -p, --port <port>   监听端口 (默认: 3721)
-  -d, --dir <path>    共享文件夹存储目录 (默认: ~/AirShelf)
-  --pin <code>        启用局域网访问 PIN 码保护 (默认不开启，本机宿主机免密)
-  --name <host>       mDNS 快捷域名 (默认: airshelf -> airshelf.local)
-  --no-mdns           关闭 mDNS 局域网域名广播
-  -o, --open          启动后自动以独立桌面文件窗口打开
-```
-
----
-
-## ⌨️ 快捷键
-
-| 快捷键 | 功能 |
+| 快捷键 | 动作 |
 | :--- | :--- |
-| `⌘K` / `Ctrl+K` | 打开 Raycast 风格快捷命令面板 |
-| `⌘V` / `Ctrl+V` | 粘贴剪贴板截图（自动上传）或文字/链接（同步到共享剪贴板） |
-| `Space` | 快速预览已选中的文件 |
-| `⌘/Ctrl + 点击` | 多选文件以便批量打包 ZIP 或删除 |
-| `Esc` | 关闭弹窗或清空多选 |
+| `⌘K` / `Ctrl+K` | 打开 Spotlight 快捷搜索与命令面板 |
+| `⌘V` / `Ctrl+V` | 直接粘贴截图（自动上传）或文字/链接（实时同步剪贴板） |
+| `Space` | Quick Look 快速预览已选中的文件 |
+| `⌘/Ctrl + 点击` | 多选文件，底部弹出悬浮 Dock 一键打包 ZIP 或删除 |
 
 ---
 
-## 🧪 运行测试
+## 🧪 测试
 
 ```bash
 npm test

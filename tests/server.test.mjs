@@ -23,11 +23,13 @@ test('AirShelf core API: streaming upload, nested folders, Range preview, ZIP, s
     fs.rmSync(dir, { recursive: true, force: true });
   });
 
-  // 1. Server info & low memory check
+  // 1. Server info & low memory check + PWA Service Worker
   const infoRes = await fetch(`${base}/api/info`).then((r) => r.json());
-  assert.equal(infoRes.version, '1.0.0');
+  assert.equal(infoRes.version, '2.0.0');
   assert.equal(infoRes.isHost, true);
   assert.ok(infoRes.memoryMB > 0 && infoRes.memoryMB < 200, `Unexpected RSS: ${infoRes.memoryMB}MB`);
+  const swRes = await fetch(`${base}/sw.js`);
+  assert.equal(swRes.status, 200);
 
   // 2. Streaming raw binary upload with Chinese filename
   const payload = Buffer.from('Hello AirShelf 局域网文件窗测试内容 0123456789'.repeat(120), 'utf8');

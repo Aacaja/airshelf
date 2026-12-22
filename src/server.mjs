@@ -108,6 +108,7 @@ export function createAirShelfServer(options = {}) {
   );
   const mdnsName = options.mdnsName ?? process.env.AIRSHELF_MDNS ?? 'airshelf';
   const enableMdns = options.mdns !== false;
+  const embeddedAssets = options.embeddedAssets || null;
 
   fs.mkdirSync(rootDir, { recursive: true });
 
@@ -282,7 +283,21 @@ export function createAirShelfServer(options = {}) {
 
   async function serveStatic(req, res, pathname) {
     let target = pathname === '/' ? '/index.html' : pathname;
-    const clean = path.normalize(target).replace(/^(\.\.(\/|\\|$))+/, '');
+    const clean = path.posix.normalize(target).replace(/^(\.\.(\/|$))+/, '');
+
+    // Support single-executable embedded assets (AirShelf.exe / standalone binary)
+    if (embeddedAssets && embeddedAssets[clean]) {
+      const buf = Buffer.from(embeddedAssets[clean], 'base64');
+      const mime = getMimeType(clean);
+      res.writeHead(200, {
+        'Content-Type': mime,
+        'Content-Length': buf.length,
+        'Cache-Control': clean.endsWith('.html') || clean === '/sw.js' ? 'no-cache' : 'public, max-age=3600',
+      });
+      res.end(buf);
+      return;
+    }
+
     const filePath = path.join(PUBLIC_DIR, clean);
 
     if (!filePath.startsWith(PUBLIC_DIR)) {
@@ -594,7 +609,7 @@ export function createAirShelfServer(options = {}) {
         const isHost = isLocalRequest(req);
 
         sendJSON(res, 200, {
-          version: '1.0.0',
+          version: '2.0.0',
           hostname: os.hostname(),
           platform: process.platform,
           port: actualPort,
