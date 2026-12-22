@@ -1,0 +1,31 @@
+{
+  "name": "airshelf",
+  "version": "1.0.0",
+  "description": "Ultra-lightweight, zero-dependency cross-platform LAN file window for Windows, macOS, iOS, Android & Linux.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "airshelf": "bin/airshelf.mjs"
+  },
+  "scripts": {
+    "start": "node bin/airshelf.mjs",
+    "start:open": "node bin/airshelf.mjs --open",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [
+    "lan",
+    "file-transfer",
+    "airdrop",
+    "local-network",
+    "cross-platform",
+    "drag-and-drop",
+    "zero-dependency",
+    "ios",
+    "windows",
+    "macos"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

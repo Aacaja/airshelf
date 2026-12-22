@@ -1,0 +1,14 @@
+services:
+  airshelf:
+    build: .
+    container_name: airshelf
+    restart: unless-stopped
+    ports:
+      - "3721:3721"
+    volumes:
+      - ./shared-files:/data
+    environment:
+      - AIRSHELF_PORT=3721
+      - AIRSHELF_DIR=/data
+      # 可选：取消下方注释设置局域网访问 PIN 码
+      # - AIRSHELF_PIN=8888
